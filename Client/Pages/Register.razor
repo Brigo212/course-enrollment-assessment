@@ -1,0 +1,44 @@
+﻿@page "/register"
+@inject AuthService Auth
+@inject NavigationManager Nav
+
+<h3>Register</h3>
+
+@if (!string.IsNullOrEmpty(msg))
+{
+    <p style="color:green">@msg</p>
+}
+@if (!string.IsNullOrEmpty(error))
+{
+    <p style="color:red">@error</p>
+}
+
+<div class="form-group">
+    <label>Full name</label>
+    <input @bind="fullName" placeholder="Full name" />
+</div>
+<div class="form-group">
+    <label>Email</label>
+    <input @bind="email" placeholder="Email" />
+</div>
+<div class="form-group">
+    <label>Password</label>
+    <input @bind="password" type="password" placeholder="Password" />
+</div>
+
+<button @onclick="DoRegister">Register</button>
+
+@code {
+    string fullName = "", email = "", password = "", msg = "", error = "";
+
+    async Task DoRegister()
+    {
+        msg = error = "";
+        var ok = await Auth.Register(new RegisterRequest(fullName, email, password));
+        if (ok)
+        {
+            msg = "Registered. You can now log in.";
+        }
+        else error = "Registration failed (email may already exist).";
+    }
+}

@@ -1,0 +1,38 @@
+﻿@inherits LayoutComponentBase
+@inject AuthService Auth
+
+<div>
+    <header>
+        <h1>Western Cape Course Enrollment</h1>
+        <AuthorizeView>
+            <Authorized>
+                <span>Hello, @context.User.Identity?.Name</span>
+                <button style="margin-left:1rem" @onclick="DoLogout">Logout</button>
+            </Authorized>
+            <NotAuthorized>
+                <span>Not signed in</span>
+            </NotAuthorized>
+        </AuthorizeView>
+    </header>
+
+    <nav>
+        <NavLink href="" Match="NavLinkMatch.All">Home</NavLink>
+        <NavLink href="courses">Courses</NavLink>
+        <NavLink href="my-courses">My Courses</NavLink>
+        <NavLink href="available">Available Courses</NavLink>
+        <NavLink href="login">Login</NavLink>
+        <NavLink href="register">Register</NavLink>
+    </nav>
+
+    <main class="container">
+        @Body
+    </main>
+</div>
+
+@code {
+    private async Task DoLogout()
+    {
+        await Auth.Logout();
+        StateHasChanged(); 
+    }
+}

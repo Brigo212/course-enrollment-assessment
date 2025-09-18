@@ -1,0 +1,12 @@
+# Ignore Visual Studio temp files, build results, and caches
+
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.log
+*.pdb
+*.dbmdl
+*.jfm

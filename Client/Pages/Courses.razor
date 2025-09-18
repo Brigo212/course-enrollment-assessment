@@ -1,0 +1,27 @@
+﻿@page "/courses"
+@inject ApiService Api
+
+<h3>All Courses</h3>
+
+@if (courses is null)
+{
+     <p>Loading...</p>
+}
+else
+{
+    <table>
+        <thead><tr><th>Code</th><th>Title</th><th>Description</th></tr></thead>
+        <tbody>
+            @foreach (var c in courses)
+            {
+                <tr><td>@c.Code</td><td>@c.Title</td><td>@c.Description</td></tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    List<CourseDto>? courses;
+    protected override async Task OnInitializedAsync()
+        => courses = await Api.AllCourses();
+}

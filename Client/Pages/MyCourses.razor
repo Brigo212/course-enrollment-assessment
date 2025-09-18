@@ -1,0 +1,49 @@
+﻿@page "/my-courses"
+@inject ApiService Api
+
+<h3>My Courses</h3>
+
+@if (!isLoggedIn)
+{
+    <p>You must <a href="login">log in</a> to see your courses.</p>
+}
+else if (courses is null)
+{
+    <p>Loading...</p>
+}
+else if (courses.Count == 0)
+{
+    <p>You are not enrolled in any courses.</p>
+}
+else
+{
+    <ul>
+        @foreach (var c in courses)
+        {
+            <li>
+                <b>@c.Code</b> — @c.Title
+                <button @onclick="() => Deregister(c.Id)">Deregister</button>
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    List<CourseDto>? courses;
+    bool isLoggedIn;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var me = await Api.Me();
+        isLoggedIn = me != null;
+
+        if (isLoggedIn)
+            courses = await Api.MyCourses();
+    }
+
+    async Task Deregister(int courseId)
+    {
+        if (await Api.Deregister(courseId))
+            courses = await Api.MyCourses();
+    }
+}

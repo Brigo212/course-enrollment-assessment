@@ -1,0 +1,22 @@
+﻿@page "/"
+@inject ApiService Api
+
+<h3>Course Enrollment</h3>
+
+@if (me is null)
+{
+    <p>Welcome! Please <a href="register">register</a> or <a href="login">log in</a>.</p>
+}
+else
+{
+    <p>Hello, <b>@me.FullName</b> (@me.Email)</p>
+}
+
+@code {
+    StudentDto? me;
+
+    protected override async Task OnInitializedAsync()
+    {
+        me = await Api.Me(); // returns null if unauthorized
+    }
+}
